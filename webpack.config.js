@@ -1,47 +1,53 @@
-const path = require("path");
+const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
-
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
 module.exports = {
-  mode: "development",
-  entry: {
-    main: "./src/main.ts",
-  },
-  stats: {
-    children: true,
-  },
+  mode: 'development', // Change to 'development' for local development
+  entry: './src/main.ts',
   output: {
-    filename: "[name].js",
-    path: path.resolve(__dirname, "dist"),
-    publicPath: '/dist/', // Ensure assets are served from the /dist/ directory
+    filename: 'bundle.js',
+    path: path.resolve(__dirname, 'dist'),
+    publicPath: '/',
   },
   resolve: {
-    extensions: [".ts", ".js", "json"],
+    extensions: ['.ts', '.js'],
   },
   module: {
     rules: [
       {
         test: /\.ts$/,
-        use: "ts-loader",
+        use: 'ts-loader',
         exclude: /node_modules/,
+      },
+      {
+        test: /\.css$/,
+        use: [MiniCssExtractPlugin.loader, 'css-loader'],
       },
       {
         test: /\.(png|svg|jpg|jpeg|gif)$/i,
-        type: 'asset/resource', // Handles static assets like images
-      },
-      {
-        test: /\.js$/,
-        use: "babel-loader",
-        exclude: /node_modules/,
+        type: 'asset/resource',
       },
     ],
   },
-  target: ["web", "browserslist:> 0.5%, last 2 versions, Firefox ESR"],
-  devtool: 'source-map',
+  devtool: 'source-map', // Useful for debugging
   plugins: [
     new HtmlWebpackPlugin({
-      template: './index.html', // Path to HTML file
+      template: './index.html',
       filename: 'index.html',
     }),
+    new MiniCssExtractPlugin({
+      filename: 'styles.css',
+    }),
   ],
+  devServer: {
+    static: {
+      directory: path.resolve(__dirname, 'dist'),
+    },
+    compress: true,
+    port: 8080,
+    open: true, // Automatically open the browser
+    hot: true,  // Enable Hot Module Replacement (HMR)
+    historyApiFallback: true, // For SPA routing
+  },
 };
