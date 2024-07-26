@@ -1,0 +1,84 @@
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.product-card {
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid #ddd;
+}
+
+.product-details__image {
+  max-width: 100%;
+}
+
+.product-details__name {
+  margin-bottom: 1rem;
+  line-height: 1.15;
+  font-size: 2em;
+  margin: 0.67em 0;
+}
+
+.product-details__price {
+  margin-bottom: 1rem;
+  line-height: 1.15;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.color-swatches {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.color-swatch {
+  width: 2.5rem;
+  height: 2.5rem;
+  position: relative;
+  margin: 0 5px;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+.color-swatch-container {
+  padding: 4px;
+  border: 2px solid #d5ccb8;
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.color-swatch-inner {
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+}
+
+.color-swatch.active .color-swatch-container {
+  border-color: #000;
+}
+
+.button {
+  background-color: #008000;
+  display: block;
+  cursor: pointer;
+  font-size: 1em;
+  appearance: none;
+  width: 100%;
+  padding: 0.8em;
+  border: 0;
+  color: white;
+}
+
+.button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
