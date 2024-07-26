@@ -1,9 +1,8 @@
 import { updateProductDetails } from "./updateProductDetails";
 import { renderEmptyState } from "./renderEmptyState";
 import { createColorSwatches } from "./createColorSwatches";
-import { handleSwatchClick } from "./handleSwatchClick";
 import { setActiveSwatch } from "./setActiveSwatch";
-import { ProductInterface } from "../utils/productInterfaces";
+import { ProductInterface } from "../interface/productInterfaces";
 
 export function productDisplay(
   productDetailsSelector: string,

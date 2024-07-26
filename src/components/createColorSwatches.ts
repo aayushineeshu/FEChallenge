@@ -1,5 +1,5 @@
 import { handleSwatchClick } from "./handleSwatchClick";
-import { ProductInterface } from "../utils/productInterfaces";
+import { ProductInterface } from "../interface/productInterfaces";
 
 export function createColorSwatches(
   products: Record<string, ProductInterface>,

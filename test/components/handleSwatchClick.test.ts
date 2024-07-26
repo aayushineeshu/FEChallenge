@@ -1,5 +1,3 @@
-// handleSwatchClick.test.ts
-
 import "@testing-library/jest-dom";
 import { handleSwatchClick } from "../../src/components/handleSwatchClick";
 import { setupDOM, mockProducts } from "../../src/utils/test-utils";

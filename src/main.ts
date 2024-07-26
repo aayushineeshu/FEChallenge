@@ -1,6 +1,6 @@
 import productsData from "./data/products.json";
 import { productDisplay } from "./components/productDisplay";
-import { ProductInterface } from "./utils/productInterfaces";
+import { ProductInterface } from "./interface/productInterfaces";
 
 document.addEventListener("DOMContentLoaded", () => {
   productDisplay(

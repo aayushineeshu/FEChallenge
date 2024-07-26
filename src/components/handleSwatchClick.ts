@@ -1,6 +1,4 @@
-// handleSwatchClick.ts
-
-import { ProductInterface } from "../utils/productInterfaces";
+import { ProductInterface } from "../interface/productInterfaces";
 import { updateProductDetails } from "./updateProductDetails";
 import { setActiveSwatch } from "./setActiveSwatch";
 

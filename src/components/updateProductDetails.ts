@@ -1,4 +1,4 @@
-import { ProductInterface } from '../utils/productInterfaces';
+import { ProductInterface } from "../interface/productInterfaces";
 
 export function updateProductDetails(
   product: ProductInterface | null,
@@ -14,9 +14,9 @@ export function updateProductDetails(
       productImage.src = product.imageUrl;
       buyButton.disabled = !product.inStock;
     } else {
-      productName.textContent = '';
-      productPrice.textContent = '';
-      productImage.src = '';
+      productName.textContent = "";
+      productPrice.textContent = "";
+      productImage.src = "";
       buyButton.disabled = true;
     }
   });

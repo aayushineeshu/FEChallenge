@@ -1,5 +1,4 @@
 import { updateProductDetails } from "./updateProductDetails";
-import { ProductInterface } from "../utils/productInterfaces";
 
 export function renderEmptyState(
   productDetails: HTMLElement,

@@ -1,5 +1,5 @@
-import { ProductInterface } from './productInterfaces';
-import products from '../data/products.json';
+import { ProductInterface } from "../interface/productInterfaces";
+import products from "../data/products.json";
 
 export const mockProducts: Record<string, ProductInterface> = products;
 
