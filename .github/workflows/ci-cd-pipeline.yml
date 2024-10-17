@@ -1,0 +1,43 @@
+name: FEChallenge
+
+# Trigger the workflow on push or pull request on the main branch
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  # Continuous Integration (CI) job
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout the repository
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      # Step 2: Set up Node.js environment
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'  # Specify the Node.js version here
+
+      # Step 3: Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # Step 4: Build the project with Webpack
+      - name: Build and test with npm start
+        run: npm start
+
+  # Optionally, you can add a deployment job after a successful build
+  # deploy:
+  #   runs-on: ubuntu-latest
+  #   needs: build  # This job will run after the build job completes successfully
+  #   steps:
+  #     - name: Deploy steps go here (e.g., deployment to AWS, Netlify, or Heroku)
+  #     ...
+
